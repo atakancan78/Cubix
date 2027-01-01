@@ -1,0 +1,62 @@
+# Dependencies and build output
+node_modules/
+out/
+dist/
+/resources/browser-agent/
+*.tsbuildinfo
+*.blockmap
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+.npmrc
+
+# AI models and downloads (Cubix loads them on first start)
+/models/
+/engines/
+/CubixData/
+*.gguf
+*.safetensors
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.part
+
+# User data, caches, temporary files
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.tmp
+.cache/
+coverage/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+graphify-out/
+_to_delete/
+
+# Editors and system
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Built from source by scripts/build-craft.mjs
+/resources/craft-engine/*.exe
+/resources/geomeshy/*.exe
+/engine-src/
+
+# Written by the build, part of the installer
+/resources/licenses/npm-packages.txt
+/resources/craft-engine/THIRD-PARTY-LICENSES.txt

@@ -1,0 +1,62 @@
+{
+  "name": "cubix",
+  "productName": "Cubix",
+  "version": "1.0.0",
+  "description": "Free, local AI desktop app for Windows with Qwen4: chat, agents, images, video, music, voice, MCP and a game development studio",
+  "author": "Cubix",
+  "license": "MIT",
+  "homepage": "https://github.com/atakancan78/Cubix#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/atakancan78/Cubix.git" },
+  "bugs": "https://github.com/atakancan78/Cubix/issues",
+  "private": true,
+  "type": "module",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build:extension": "node scripts/build-extension.mjs",
+    "build": "npm run build:extension && node scripts/make-notices.ts && electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dist": "npm run build && electron-builder --win nsis --publish never --config electron-builder.config.cjs",
+    "test:e2e": "node tests/e2e/ui.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "electron-updater": "^6.8.11",
+    "exceljs": "^4.4.0",
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "sherpa-onnx-node": "^2.0.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^1.98.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1",
+    "semver": "^7.8.6"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,50 @@
+{
+ "note": "Tools that stopped the editor (the connection was reset right after the call). The guard refuses them, the map tests skip them. Remove an entry only after the owner has tried the tool in a throwaway project. Entries are Toolset.Class/Tool with the 6.0.0 names; tests/test_guard_names.py checks them against the saved map.",
+ "avoid": {
+  "SceneCaptureToolset.SceneCaptureToolset/ListViews": {
+   "why": "the same tool under its 6.0.0 name: it reset the editor connection when called with made-up arguments (43.00 deep test, 2026-11-03)",
+   "date": "2026-12-18",
+   "state": "suspected"
+  },
+  "PCGToolset.PCGToolset/DrawSpline": {
+   "why": "interactive: waits for the owner to draw in the viewport, times out and leaves a PCG Area Tool actor. Call it only with the owner at the editor",
+   "date": "2026-12-18",
+   "state": "interactive"
+  },
+  "PCGEditor.PCGEditorSubsystem/DrawSpline": {
+   "why": "interactive, same as PCGToolset DrawSpline (a second tool with the same name in 6.0.0); blocked because in doubt we block",
+   "date": "2026-12-18",
+   "state": "interactive"
+  },
+  "SequencerAnimTools.SequencerAnimToolsEditorLibrary/TimePoseActorWorldTransform": {
+   "why": "looks like the old animation_toolset get_actor_transform_at_frame, which crashed the editor (2026-11-04); not the same name, blocked because in doubt we block",
+   "date": "2026-12-18",
+   "state": "suspected"
+  },
+  "SequencerAnimTools.SequencerAnimToolsEditorLibrary/TimePoseControlRigWorldTransform": {
+   "why": "looks like the old animation_toolset get_actor_transform_at_frame, which crashed the editor (2026-11-04); not the same name, blocked because in doubt we block",
+   "date": "2026-12-18",
+   "state": "suspected"
+  },
+  "SequencerScripting.MovieSceneTrackExtensions/SetDisplayName": {
+   "why": "looks like the old animation_toolset set_track_display_name, after which the editor lost its connection once (2026-11-04); blocked because in doubt we block",
+   "date": "2026-12-18",
+   "state": "suspected"
+  },
+  "SequencerScripting.MovieSceneBindingExtensions/SetDisplayName": {
+   "why": "same family as the old set_track_display_name (suspected stop of the editor, 2026-11-04); blocked because in doubt we block",
+   "date": "2026-12-18",
+   "state": "suspected"
+  },
+  "SequencerScripting.MovieSceneSequenceExtensions/DeleteMarkedFrame": {
+   "why": "the old animation_toolset delete_marked_frame is a CONFIRMED crash (2026-11-04); this is the closest 6.0.0 tool, blocked",
+   "date": "2026-12-18",
+   "state": "confirmed-by-name"
+  },
+  "SequencerScripting.MovieSceneSequenceExtensions/DeleteMarkedFrames": {
+   "why": "sibling of DeleteMarkedFrame, whose old twin delete_marked_frame is a CONFIRMED crash (2026-11-04); blocked because in doubt we block",
+   "date": "2026-12-18",
+   "state": "suspected"
+  }
+ }
+}

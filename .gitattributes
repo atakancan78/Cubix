@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Third-party files and binaries stay byte for byte as they are
+resources/** -text
+*.nsh -text
+*.ps1 -text

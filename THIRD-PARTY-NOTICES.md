@@ -1,0 +1,357 @@
+# Third-party notices
+
+## Shipped in the installer
+
+- Electron and Chromium: MIT and others, see LICENSES.chromium.html in the program folder
+- acestep.cpp: MIT, see resources/ace-step/LICENSE.txt
+- Microsoft Visual C++ runtime: redistributable files of Microsoft
+- Awesome GameDev Agent Skills (resources/gamedev/packs/gamedev-skills): Apache-2.0, see LICENSE and NOTICE there. Selected files. Three files were changed by Cubix and say so at the end.
+- UEFN Dream Bot Team (resources/gamedev/packs/uefn-team): MIT, see LICENSE and THIRD-PARTY-NOTICES.md there. Selected files, adapted to Cubix: names of folders and programs were changed.
+- Craft Anything command line engine (resources/craft-engine): MIT or Apache-2.0, built from commit 496d42c of https://github.com/storytold/craft-anything without changes, see LICENSE-MIT, LICENSE-APACHE, NOTICE and ATTRIBUTION.md there. The Rust packages in it and their licenses are in THIRD-PARTY-LICENSES.txt. Among them is option-ext (MPL-2.0, unchanged), whose source is at https://crates.io/crates/option-ext. This software is based in part on the work of the Independent JPEG Group.
+- GeoMeshy (resources/geomeshy): MIT, see LICENSE and THIRD-PARTY-LICENSES.txt there. Built from the unchanged source. The human base mesh is CC0 (MakeHuman).
+- three.js r170 (viewer): MIT, see THREE-LICENSE.txt in resources/geomeshy
+- npm packages listed below
+
+## Downloaded on demand from the original publishers
+
+- llama.cpp b13868: MIT, https://github.com/ggml-org/llama.cpp
+- stable-diffusion.cpp: MIT, https://github.com/leejet/stable-diffusion.cpp
+- whisper.cpp: MIT, https://github.com/ggml-org/whisper.cpp
+- FFmpeg (LGPL): LGPL-2.1+, https://ffmpeg.org
+- Qwen4-35B-A3B: Apache-2.0, https://huggingface.co/Qwen/Qwen4-35B-A3B
+- FLUX.2 klein 4B: Apache-2.0, https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
+- FastWan 2.2 TI2V 5B: Apache-2.0, https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers
+- ACE-Step 1.5 Turbo: MIT, https://huggingface.co/ACE-Step
+- Whisper large-v3-turbo: MIT, https://huggingface.co/openai/whisper-large-v3-turbo
+- Supertonic 3 (31 languages): OpenRAIL-M, https://huggingface.co/Supertone/supertonic-3
+- Python 3.12: PSF-2.0, https://github.com/astral-sh/python-build-standalone
+- Graphify 0.9.132: Apache-2.0, https://github.com/Graphify-Labs/graphify
+- Material Maker 1.8: MIT, https://github.com/RodZill4/material-maker
+
+The licence texts of Graphify and Material Maker are in resources/licenses.
+
+Supertonic 3 is licensed under OpenRAIL-M, which forbids certain uses of generated voices, among them deception and impersonation. These terms apply to everyone who uses the voices.
+
+## npm packages
+
+- @fast-csv/format 4.3.5: MIT
+- @fast-csv/parse 4.3.6: MIT
+- @fontsource-variable/instrument-sans 6.0.1: OFL-1.1
+- @fontsource-variable/jetbrains-mono 6.0.2: OFL-1.1
+- @hono/node-server 2.2.0: MIT
+- @modelcontextprotocol/sdk 1.32.3: MIT
+- @napi-rs/canvas 1.2.1: MIT
+- @napi-rs/canvas-win32-x64-msvc 1.2.1: MIT
+- @types/debug 4.1.13: MIT
+- @types/estree 1.0.11: MIT
+- @types/estree-jsx 1.0.5: MIT
+- @types/hast 3.0.5: MIT
+- @types/mdast 4.0.4: MIT
+- @types/ms 2.1.0: MIT
+- @types/node 14.18.63: MIT
+- @types/node 14.18.63: MIT
+- @types/unist 3.0.3: MIT
+- @types/unist 2.0.11: MIT
+- @ungap/structured-clone 1.4.1: ISC
+- @xmldom/xmldom 0.8.15: MIT
+- accepts 2.0.0: MIT
+- ajv 8.21.0: MIT
+- ajv-formats 3.0.1: MIT
+- archiver 5.3.2: MIT
+- archiver-utils 2.1.0: MIT
+- archiver-utils 3.0.4: MIT
+- argparse 2.0.1: Python-2.0
+- argparse 3.0.5: PSF-2.0
+- async 3.2.6: MIT
+- async-function 1.0.0: MIT
+- async-generator-function 1.0.0: MIT
+- bail 2.0.2: MIT
+- balanced-match 1.0.2: MIT
+- base64-js 1.5.1: MIT
+- bl 4.1.0: MIT
+- bluebird 3.7.2: MIT
+- body-parser 2.4.0: MIT
+- brace-expansion 1.1.22: MIT
+- brace-expansion 2.1.8: MIT
+- buffer 5.7.1: MIT
+- buffer-crc32 0.2.13: MIT
+- builder-util-runtime 9.7.0: MIT
+- bytes 3.1.2: MIT
+- call-bind-apply-helpers 1.0.2: MIT
+- call-bound 1.0.4: MIT
+- ccount 2.0.1: MIT
+- character-entities 2.0.2: MIT
+- character-entities-html4 2.1.0: MIT
+- character-entities-legacy 3.0.0: MIT
+- character-reference-invalid 2.0.1: MIT
+- comma-separated-tokens 2.0.3: MIT
+- compress-commons 4.1.2: MIT
+- concat-map 0.0.1: MIT
+- content-disposition 2.0.1: MIT
+- content-type 2.1.0: MIT
+- content-type 1.0.5: MIT
+- content-type 2.1.0: MIT
+- content-type 2.1.0: MIT
+- content-type 2.1.0: MIT
+- cookie 0.7.2: MIT
+- cookie-signature 1.2.2: MIT
+- core-util-is 1.0.3: MIT
+- cors 2.8.6: MIT
+- crc-32 1.2.2: Apache-2.0
+- crc32-stream 4.0.3: MIT
+- cross-spawn 7.1.2: MIT
+- dayjs 1.11.23: MIT
+- debug 4.4.3: MIT
+- decode-named-character-reference 1.3.0: MIT
+- depd 2.0.0: MIT
+- dequal 2.0.3: MIT
+- devlop 1.1.0: MIT
+- dingbat-to-unicode 1.0.2: BSD-2-Clause
+- duck 0.1.12: BSD
+- dunder-proto 1.0.1: MIT
+- duplexer2 0.1.4: BSD-3-Clause
+- ee-first 1.1.1: MIT
+- electron-updater 6.8.11: MIT
+- encodeurl 2.0.3: MIT
+- end-of-stream 1.4.5: MIT
+- es-define-property 1.0.1: MIT
+- es-errors 1.3.0: MIT
+- es-object-atoms 1.1.2: MIT
+- escape-html 1.0.3: MIT
+- escape-string-regexp 5.0.0: MIT
+- escape-string-regexp 4.0.0: MIT
+- estree-util-is-identifier-name 3.0.0: MIT
+- etag 1.8.1: MIT
+- eventsource 3.0.7: MIT
+- eventsource-parser 3.1.2: MIT
+- exceljs 4.4.0: MIT
+- express 5.3.0: MIT
+- express-rate-limit 8.7.6: MIT
+- extend 3.0.2: MIT
+- fast-csv 4.3.6: MIT
+- fast-deep-equal 3.1.5: MIT
+- fast-uri 3.1.9: BSD-3-Clause
+- finalhandler 2.1.1: MIT
+- forwarded 0.2.0: MIT
+- fresh 2.0.0: MIT
+- fs-constants 1.0.0: MIT
+- fs-extra 10.1.0: MIT
+- fs-extra 11.3.1: MIT
+- fs.realpath 1.0.0: ISC
+- function-bind 1.1.2: MIT
+- generator-function 2.0.1: MIT
+- get-intrinsic 1.3.2: MIT
+- get-proto 1.0.1: MIT
+- glob 7.2.3: ISC
+- gopd 1.2.0: MIT
+- graceful-fs 4.2.12: BlueOak-1.0.0
+- has-symbols 1.1.0: MIT
+- hasown 2.0.4: MIT
+- hast-util-to-jsx-runtime 2.3.7: MIT
+- hast-util-to-text 4.0.5: MIT
+- hast-util-whitespace 3.0.0: MIT
+- highlight.js 11.13.0: BSD-3-Clause
+- highlight.js 11.11.2: BSD-3-Clause
+- hono 4.13.28: MIT
+- html-url-attributes 3.0.1: MIT
+- http-errors 2.0.1: MIT
+- iconv-lite 0.7.4: MIT
+- ieee754 1.2.1: BSD-3-Clause
+- immediate 3.0.6: MIT
+- inflight 1.0.6: ISC
+- inherits 2.0.4: ISC
+- inline-style-parser 0.2.11: MIT
+- ip-address 10.7.8: MIT
+- ipaddr.js 1.9.1: MIT
+- is-alphabetical 2.0.1: MIT
+- is-alphanumerical 2.0.1: MIT
+- is-decimal 2.0.1: MIT
+- is-hexadecimal 2.0.1: MIT
+- is-plain-obj 4.1.0: MIT
+- is-promise 4.0.0: MIT
+- isarray 1.0.0: MIT
+- isarray 1.0.0: MIT
+- isarray 1.0.0: MIT
+- isarray 1.0.0: MIT
+- isexe 2.0.0: ISC
+- jose 6.3.1: MIT
+- js-yaml 4.3.3: MIT
+- json-schema-traverse 1.1.0: MIT
+- json-schema-typed 8.0.2: BSD-2-Clause
+- jsonfile 6.2.1: MIT
+- jszip 3.10.2: (MIT OR GPL-3.0-or-later)
+- lazy-val 1.0.5: MIT
+- lazystream 1.0.1: MIT
+- lie 3.3.0: MIT
+- lodash.defaults 4.2.0: MIT
+- lodash.difference 4.5.0: MIT
+- lodash.escaperegexp 4.1.2: MIT
+- lodash.flatten 4.4.0: MIT
+- lodash.groupby 4.6.0: MIT
+- lodash.isboolean 3.0.3: MIT
+- lodash.isequal 4.5.0: MIT
+- lodash.isfunction 3.0.9: MIT
+- lodash.isnil 4.0.0: MIT
+- lodash.isplainobject 4.0.6: MIT
+- lodash.isundefined 3.0.1: MIT
+- lodash.union 4.6.0: MIT
+- lodash.uniq 4.5.0: MIT
+- longest-streak 3.1.0: MIT
+- lop 0.4.2: BSD-2-Clause
+- lowlight 3.3.0: MIT
+- lucide-react 1.98.0: ISC
+- mammoth 1.13.1: BSD-2-Clause
+- markdown-table 3.1.0: MIT
+- math-intrinsics 1.1.0: MIT
+- mdast-util-find-and-replace 3.0.5: MIT
+- mdast-util-from-markdown 2.1.0: MIT
+- mdast-util-gfm 3.1.0: MIT
+- mdast-util-gfm-autolink-literal 2.1.2: MIT
+- mdast-util-gfm-footnote 2.1.0: MIT
+- mdast-util-gfm-strikethrough 2.0.1: MIT
+- mdast-util-gfm-table 2.0.1: MIT
+- mdast-util-gfm-task-list-item 2.0.1: MIT
+- mdast-util-mdx-expression 2.0.1: MIT
+- mdast-util-mdx-jsx 3.2.2: MIT
+- mdast-util-mdxjs-esm 2.0.1: MIT
+- mdast-util-phrasing 4.1.0: MIT
+- mdast-util-to-hast 13.2.2: MIT
+- mdast-util-to-markdown 2.2.6: MIT
+- mdast-util-to-string 4.0.0: MIT
+- media-typer 1.1.1: MIT
+- merge-descriptors 2.0.0: MIT
+- micromark 4.0.3: MIT
+- micromark-core-commonmark 2.0.4: MIT
+- micromark-extension-gfm 3.0.0: MIT
+- micromark-extension-gfm-autolink-literal 2.1.0: MIT
+- micromark-extension-gfm-footnote 2.1.0: MIT
+- micromark-extension-gfm-strikethrough 2.1.0: MIT
+- micromark-extension-gfm-table 2.1.2: MIT
+- micromark-extension-gfm-tagfilter 2.0.0: MIT
+- micromark-extension-gfm-task-list-item 2.1.0: MIT
+- micromark-factory-destination 2.0.1: MIT
+- micromark-factory-label 2.0.1: MIT
+- micromark-factory-space 2.1.0: MIT
+- micromark-factory-title 2.0.1: MIT
+- micromark-factory-whitespace 2.0.1: MIT
+- micromark-util-character 2.1.1: MIT
+- micromark-util-chunked 2.0.1: MIT
+- micromark-util-classify-character 2.0.1: MIT
+- micromark-util-combine-extensions 2.0.1: MIT
+- micromark-util-decode-numeric-character-reference 2.0.2: MIT
+- micromark-util-decode-string 2.0.1: MIT
+- micromark-util-edit-map 1.0.0: MIT
+- micromark-util-encode 2.0.1: MIT
+- micromark-util-html-tag-name 2.0.1: MIT
+- micromark-util-normalize-identifier 2.0.1: MIT
+- micromark-util-resolve-all 2.0.1: MIT
+- micromark-util-sanitize-uri 2.0.1: MIT
+- micromark-util-subtokenize 2.1.0: MIT
+- micromark-util-symbol 2.0.1: MIT
+- micromark-util-types 2.0.3: MIT
+- mime-db 1.54.0: MIT
+- mime-types 3.0.2: MIT
+- minimatch 3.1.5: ISC
+- minimatch 5.1.9: ISC
+- ms 2.1.3: MIT
+- negotiator 1.1.0: MIT
+- node-int64 0.4.0: MIT
+- normalize-path 3.0.0: MIT
+- object-assign 4.1.1: MIT
+- object-inspect 1.14.0: MIT
+- on-finished 2.4.2: MIT
+- once 1.4.0: ISC
+- option 0.2.4: BSD-2-Clause
+- pako 1.0.11: (MIT AND Zlib)
+- parse-entities 4.0.2: MIT
+- parseurl 1.3.3: MIT
+- path-is-absolute 1.0.1: MIT
+- path-key 3.1.1: MIT
+- path-to-regexp 8.4.2: MIT
+- pdfjs-dist 6.5.438: Apache-2.0
+- pkce-challenge 5.0.2: MIT
+- process-nextick-args 2.0.1: MIT
+- property-information 7.2.0: MIT
+- proxy-addr 2.0.8: MIT
+- qs 6.17.2: BSD-3-Clause
+- range-parser 1.3.0: MIT
+- raw-body 3.0.2: MIT
+- react 19.3.1: MIT
+- react-dom 19.3.1: MIT
+- react-markdown 10.1.0: MIT
+- readable-stream 2.3.8: MIT
+- readable-stream 2.3.8: MIT
+- readable-stream 2.3.8: MIT
+- readable-stream 2.3.8: MIT
+- readable-stream 3.6.2: MIT
+- readdir-glob 1.1.3: Apache-2.0
+- rehype-highlight 7.0.2: MIT
+- remark-gfm 4.0.1: MIT
+- remark-parse 11.0.0: MIT
+- remark-rehype 11.1.2: MIT
+- remark-stringify 11.0.0: MIT
+- require-from-string 2.0.2: MIT
+- router 2.3.0: MIT
+- safe-buffer 5.1.2: MIT
+- safe-buffer 5.1.2: MIT
+- safe-buffer 5.1.2: MIT
+- safe-buffer 5.1.2: MIT
+- safe-buffer 5.2.1: MIT
+- safer-buffer 2.1.2: MIT
+- sax 1.8.1: BlueOak-1.0.0
+- saxes 5.0.1: ISC
+- scheduler 0.28.0: MIT
+- semver 7.8.6: ISC
+- send 1.2.1: MIT
+- serve-static 2.2.1: MIT
+- setimmediate 1.0.5: MIT
+- setprototypeof 1.2.0: ISC
+- shebang-command 2.0.0: MIT
+- shebang-regex 3.0.0: MIT
+- sherpa-onnx-node 2.0.4: Apache-2.0
+- sherpa-onnx-win-x64 2.0.4: Apache-2.0
+- side-channel 1.1.1: MIT
+- side-channel-list 1.0.1: MIT
+- side-channel-map 1.0.1: MIT
+- side-channel-weakmap 1.0.2: MIT
+- space-separated-tokens 2.0.2: MIT
+- statuses 2.0.2: MIT
+- string_decoder 1.1.1: MIT
+- string_decoder 1.1.1: MIT
+- string_decoder 1.1.1: MIT
+- string_decoder 1.1.1: MIT
+- string_decoder 1.4.0: MIT
+- stringify-entities 4.0.5: MIT
+- style-to-object 2.0.4: MIT
+- tar-stream 2.2.0: MIT
+- tiny-typed-emitter 2.1.0: MIT
+- tmp 0.2.7: MIT
+- toidentifier 1.0.1: MIT
+- trim-lines 3.0.1: MIT
+- trough 2.2.0: MIT
+- type-is 2.1.0: MIT
+- underscore 1.13.9: MIT
+- unified 11.0.6: MIT
+- unist-util-is 6.0.2: MIT
+- unist-util-position 5.0.0: MIT
+- unist-util-stringify-position 4.0.0: MIT
+- unist-util-visit 5.2.0: MIT
+- unist-util-visit-parents 6.1.0: MIT
+- universalify 2.0.1: MIT
+- unpipe 1.0.0: MIT
+- unzipper 0.12.5: MIT
+- util-deprecate 1.0.2: MIT
+- uuid 11.1.1: MIT
+- vary 1.1.2: MIT
+- vfile 6.0.4: MIT
+- vfile-message 4.0.4: MIT
+- which 2.0.2: ISC
+- wrappy 1.0.2: ISC
+- xmlbuilder 10.1.1: MIT
+- xmlchars 2.2.0: MIT
+- zip-stream 4.1.1: MIT
+- zod 4.6.7: MIT
+- zod-to-json-schema 3.25.2: ISC
+- zwitch 2.0.4: MIT
+
+The full licence texts of these packages are written by the build to resources/licenses/npm-packages.txt and are part of every installer.

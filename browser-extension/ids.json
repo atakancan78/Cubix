@@ -1,0 +1,9 @@
+{
+  "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz/I4g228twBfc1GrnfY2UMj+OBKv2NfivumHml7pAvK1SDZqUJDHVLRjGUeicprqHlA0I55nysY69EnrScLOGtCrlEIHQ9TI6dQDN8NQpYA+bqULVl9bNaoO3cuZLYMVnhEJOi70rY68nOYF4z9pGfSjFpPiTNc53jkfeYyQReoJH0sj1qhVcHgyrgmhv4C51RAI8vnw0Xoguthf4ESXCwoVrOagXChKpcDG3jOy7qLdHpEw77c1Px1XSXeRxfUJD0Lbw4UQELLu30BzKPVoG+0TT4jB8wnb9tNiOd0M3nbHUjturT3J3dsUF/xC8coKZUxTIUwbAGQv4XfVM2Kv4wIDAQAB",
+  "chromium": [
+    "jhklfaahnckcfmeacbaglemgjeilkaai"
+  ],
+  "firefox": [
+    "browser-agent@cubix.app"
+  ]
+}

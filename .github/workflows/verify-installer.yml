@@ -1,0 +1,35 @@
+# Installs, starts, updates in place and removes the installer of a release on a fresh Windows. Works with drafts too.
+name: Verify installer
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'Release tag, for example v1.0.0', required: true }
+permissions: { contents: write }
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ inputs.tag }}
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release download $env:TAG --dir setup
+          Get-ChildItem setup | ForEach-Object { '{0}  {1}  {2}' -f (Get-FileHash $_.FullName).Hash, $_.Length, $_.Name }
+      - name: Contents
+        run: |
+          $exe = (Get-ChildItem setup/Cubix-Setup-*.exe).FullName
+          7z x $exe -ounpacked -y | Out-Null
+          7z x (Get-ChildItem unpacked -Recurse -Filter app-64.7z).FullName -oapp -y | Out-Null
+          Get-Content app/resources/app-update.yml
+          foreach ($f in 'craft-engine/craft-anything-cli.exe', 'geomeshy/geomeshy.exe', 'ace-step/ace-server.exe', 'browser-agent/host/cubix-browser-host.exe', 'LICENSE', 'THIRD-PARTY-NOTICES.md') {
+            if (-not (Test-Path "app/resources/$f")) { throw "Missing in the installer: $f" }
+          }
+          if (-not (Select-String -Path app/resources/app-update.yml -Pattern 'provider: github' -Quiet)) { throw 'No update source' }
+      - name: Install, start, install again, remove
+        run: |
+          $exe = (Get-ChildItem setup/Cubix-Setup-*.exe).FullName
+          & ./tests/e2e/installer.ps1 -Setup $exe -Work "$env:RUNNER_TEMP\cubix-test"
+          exit $LASTEXITCODE

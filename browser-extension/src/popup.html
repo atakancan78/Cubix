@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cubix Browser Agent</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfbfc;--fg:#1b1c21;--mut:#646773;--line:#e3e4ea;--acc:#5b6cff}
+@media (prefers-color-scheme:dark){:root{--bg:#15161b;--fg:#f0f0f4;--mut:#9b9eab;--line:#2b2d36;--acc:#7c8cff}}
+body{margin:0;width:290px;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;gap:10px;align-items:center;margin-bottom:12px}h1{font-size:15px;margin:0}
+p{margin:0 0 12px;color:var(--mut)}#state{display:flex;gap:8px;align-items:center;color:var(--fg);font-weight:500;margin-bottom:6px}
+#state i{width:9px;height:9px;border-radius:50%;background:#8a8f98}#state.on i{background:#3bb273}#state.wait i{background:#e0a030}
+.row{display:flex;gap:8px}button{flex:1;font:inherit;font-weight:500;padding:8px;border-radius:9px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}[hidden]{display:none}
+</style></head>
+<body><header><img src="icons/48.png" width="28" height="28" alt=""><h1>Cubix Browser Agent</h1></header>
+<div id="state" role="status"><i></i><span></span></div><p id="text"></p>
+<div class="row"><button id="pause"></button><button id="stop"></button><button id="toggle"></button></div>
+<script src="popup.js"></script></body></html>
