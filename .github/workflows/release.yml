@@ -11,25 +11,40 @@ jobs:
       CUBIX_GITHUB_REPO: ${{ github.repository }}
     steps:
       - run: git config --global core.longpaths true
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      # The engines are built from the same pinned source that the scripts name.
-      - uses: actions/checkout@v4
+      # The engines are built from the same pinned source that the scripts name. They are kept for the next build.
+      - id: engines
+        uses: actions/cache/restore@v4
+        with: &engines
+          key: engines-${{ hashFiles('scripts/rust-engine.mjs', 'scripts/build-craft.mjs', 'scripts/build-geomeshy.mjs') }}
+          path: |
+            resources/craft-engine/craft-anything-cli.exe
+            resources/craft-engine/THIRD-PARTY-LICENSES.txt
+            resources/geomeshy/geomeshy.exe
+      - if: steps.engines.outputs.cache-hit != 'true'
+        uses: actions/checkout@v5
         with: { repository: storytold/craft-anything, ref: 496d42c751dc5fa2bd26b7fd57d23c02a8ad9c02, path: engine-src/craft-anything }
-      - uses: actions/checkout@v4
+      - if: steps.engines.outputs.cache-hit != 'true'
+        uses: actions/checkout@v5
         with: { repository: LucasLuchetta/GeoMeshy, ref: a72c1ddba5db963e8ca17c445781795b555b83f4, path: engine-src/geomeshy }
-      - run: node scripts/build-craft.mjs engine-src/craft-anything
-      - run: node scripts/build-geomeshy.mjs engine-src/geomeshy
+      - if: steps.engines.outputs.cache-hit != 'true'
+        run: node scripts/build-craft.mjs engine-src/craft-anything
+      - if: steps.engines.outputs.cache-hit != 'true'
+        run: node scripts/build-geomeshy.mjs engine-src/geomeshy
+      - if: steps.engines.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: *engines
       - run: npm run build
       - name: Check that the engines start
         shell: pwsh
         run: |
           foreach ($exe in 'resources/craft-engine/craft-anything-cli.exe', 'resources/geomeshy/geomeshy.exe') {
-            & $exe --help | Select-Object -First 3
+            & $exe --version
             if ($LASTEXITCODE -ne 0) { throw "$exe does not start" }
           }
       - run: npx electron-builder --win nsis --publish always --config electron-builder.config.cjs
