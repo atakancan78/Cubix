@@ -16,7 +16,22 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: |
-          gh release download $env:TAG --dir setup
+          # Several drafts can carry the same tag. The one with the installer counts; a block map left in another draft is moved over.
+          $all = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=50" | ConvertFrom-Json | Where-Object tag_name -eq $env:TAG
+          $release = @($all | Where-Object { $_.assets.name -like 'Cubix-Setup-*.exe' })
+          if ($release.Count -ne 1) { throw "Releases with an installer for ${env:TAG}: $($release.Count)" }
+          $release = $release[0]
+          New-Item -ItemType Directory setup | Out-Null
+          $head = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/octet-stream' }
+          foreach ($a in $release.assets) { Invoke-WebRequest $a.url -Headers $head -OutFile "setup/$($a.name)" }
+          $map = $all.assets | Where-Object name -like '*.exe.blockmap' | Select-Object -First 1
+          if ($map -and $release.assets.name -notcontains $map.name) {
+            Invoke-WebRequest $map.url -Headers $head -OutFile "setup/$($map.name)"
+            $up = "https://uploads.github.com/repos/$env:GITHUB_REPOSITORY/releases/$($release.id)/assets?name=$($map.name)"
+            Invoke-RestMethod $up -Method Post -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } -ContentType 'application/octet-stream' -InFile "setup/$($map.name)" | Out-Null
+          }
+          $sum = [Convert]::ToBase64String([Convert]::FromHexString((Get-FileHash setup/Cubix-Setup-*.exe -Algorithm SHA512).Hash))
+          if (-not (Select-String -Path setup/latest.yml -SimpleMatch $sum -Quiet)) { throw 'latest.yml does not match the installer' }
           Get-ChildItem setup | ForEach-Object { '{0}  {1}  {2}' -f (Get-FileHash $_.FullName).Hash, $_.Length, $_.Name }
       - name: Contents
         run: |

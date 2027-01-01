@@ -47,5 +47,13 @@ jobs:
             & $exe --version
             if ($LASTEXITCODE -ne 0) { throw "$exe does not start" }
           }
-      - run: npx electron-builder --win nsis --publish always --config electron-builder.config.cjs
+      - run: npx electron-builder --win nsis --publish never --config electron-builder.config.cjs
+      # One draft with all files. The builder itself can create two when it uploads in parallel.
+      - name: Create the draft release
+        shell: pwsh
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+        run: |
+          $files = (Get-ChildItem dist/Cubix-Setup-*.exe, dist/Cubix-Setup-*.exe.blockmap, dist/latest.yml).FullName
+          if ($files.Count -ne 3) { throw "Expected 3 files, found $($files.Count)" }
+          gh release create $env:GITHUB_REF_NAME @files --draft --verify-tag --title "Cubix $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file CHANGELOG.md
+          exit $LASTEXITCODE
